@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verificador de Hábitos e Identidad</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-light: #eef2ff;
+      --success: #10b981;
+      --success-light: #d1fae5;
+      --danger: #ef4444;
+      --danger-light: #fee2e2;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px 16px 60px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #111827;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .identity-box {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #ffffff;
+      border: none;
+    }
+
+    .identity-box label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.9;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .identity-box textarea {
+      width: 100%;
+      min-height: 76px;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 1rem;
+      color: #1f2937;
+      background: rgba(255, 255, 255, 0.96);
+      resize: vertical;
+      outline: none;
+      transition: box-shadow 0.2s;
+    }
+
+    .identity-box textarea:focus {
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.45);
+    }
+
+    .saved-badge {
+      font-size: 0.78rem;
+      opacity: 0.85;
+      margin-top: 6px;
+      display: block;
+      text-align: right;
+    }
+
+    .progress-wrapper {
+      margin-top: 6px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--success);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      background: #e5e7eb;
+      padding: 5px;
+      border-radius: 12px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px 12px;
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #4b5563;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .date-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .date-controls input[type="date"] {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #fff;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #374151;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-group input:focus {
+      border-color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 9px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
+      font-size: 0.84rem;
+    }
+
+    .btn-outline:hover {
+      background: #f9fafb;
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-light);
+      color: var(--danger);
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .btn-danger-soft:hover {
+      background: #fecaca;
+    }
+
+    .habit-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .habit-item.completed {
+      border-color: var(--success);
+      background: #f0fdf4;
+    }
+
+    .habit-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .habit-check-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .habit-checkbox {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--success);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .habit-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #111827;
+    }
+
+    .habit-item.completed .habit-name {
+      text-decoration: line-through;
+      color: #065f46;
+    }
+
+    .habit-evidence-hint {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .evidence-input-row {
+      margin-top: 10px;
+      padding-left: 34px;
+    }
+
+    .evidence-input-row input {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      background: #f9fafb;
+      outline: none;
+    }
+
+    .evidence-input-row input:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .history-day {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .history-date {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #111827;
+    }
+
+    .badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-success {
+      background: var(--success-light);
+      color: #065f46;
+    }
+
+    .badge-partial {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .history-list {
+      list-style: none;
+      font-size: 0.88rem;
+    }
+
+    .history-list li {
+      padding: 4px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .history-evidence {
+      color: var(--muted);
+      font-size: 0.82rem;
+      padding-left: 22px;
+    }
+
+    .history-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-lbl {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Mi Plan de Hábitos e Identidad</h1>
+      <p>Define quién quieres ser, actúa cada día y registra tus evidencias.</p>
+    </header>
+
+    <section class="card identity-box">
+      <label for="identityInput">¿Quién quiero llegar a ser?</label>
+      <textarea
+        id="identityInput"
+        placeholder="Ej.: Quiero llegar a ser una persona disciplinada, lectora constante, que cuida su alimentación y escribe un libro cada año..."
+      ></textarea>
+      <span class="saved-badge" id="identityStatus">Se guarda automáticamente en tu navegador</span>
+    </section>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="hoy">Registro diario</button>
+      <button class="tab-btn" data-tab="historico">Histórico</button>
+    </div>
+
+    <div id="tab-hoy" class="tab-panel active">
+      <section class="card">
+        <div class="card-title">Añadir nuevo hábito</div>
+        <div class="form-grid">
+          <div class="input-group">
+            <label for="habitName">Hábito diario</label>
+            <input type="text" id="habitName" placeholder="Ej.: Escribir mi libro, Cenar saludable..." />
+          </div>
+          <div class="input-group">
+            <label for="habitEvidenceType">¿Cómo lo vas a evidenciar?</label>
+            <input type="text" id="habitEvidenceType" placeholder="Ej.: Palabras escritas, menú, minutos..." />
+          </div>
+        </div>
+        <button class="btn btn-primary" id="addHabitBtn">+ Añadir hábito a mi lista</button>
+      </section>
+
+      <section class="card">
+        <div class="date-controls">
+          <div class="card-title" style="margin-bottom: 0;">Mis hábitos del día</div>
+          <div>
+            <input type="date" id="selectedDate" />
+            <button class="btn btn-outline" id="todayBtn">Hoy</button>
+          </div>
+        </div>
+
+        <div class="progress-wrapper" style="margin-bottom: 18px;">
+          <div class="progress-meta">
+            <span id="progressText">0 de 0 completados</span>
+            <span id="progressPercent">0%</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progressBar"></div>
+          </div>
+        </div>
+
+        <div id="habitsList"></div>
+      </section>
+    </div>
+
+    <div id="tab-historico" class="tab-panel">
+      <section class="card">
+        <div class="history-actions">
+          <div class="card-title" style="margin-bottom: 0;">Resumen e Histórico</div>
+          <button class="btn btn-outline" id="exportBtn">Exportar copia (.json)</button>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-val" id="statDays">0</div>
+            <div class="stat-lbl">Días registrados</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="statChecks">0</div>
+            <div class="stat-lbl">Hábitos cumplidos</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="statActive">0</div>
+            <div class="stat-lbl">Hábitos activos</div>
+          </div>
+        </div>
+
+        <div id="historyContainer"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "habitos_identidad_app_v1";
+
+    function getTodayISO() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset() * 60000;
+      return new Date(now.getTime() - offset).toISOString().split("T")[0];
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {
+        console.error("Error leyendo localStorage:", e);
+      }
+      return {
+        identity: "",
+        habits: [],
+        logs: {}
+      };
+    }
+
+    let state = loadState();
+    let currentDate = getTodayISO();
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    const identityInput = document.getElementById("identityInput");
+    const identityStatus = document.getElementById("identityStatus");
+    const habitNameInput = document.getElementById("habitName");
+    const habitEvidenceTypeInput = document.getElementById("habitEvidenceType");
+    const addHabitBtn = document.getElementById("addHabitBtn");
+    const selectedDateInput = document.getElementById("selectedDate");
+    const todayBtn = document.getElementById("todayBtn");
+    const habitsList = document.getElementById("habitsList");
+    const progressText = document.getElementById("progressText");
+    const progressPercent = document.getElementById("progressPercent");
+    const progressBar = document.getElementById("progressBar");
+    const historyContainer = document.getElementById("historyContainer");
+    const statDays = document.getElementById("statDays");
+    const statChecks = document.getElementById("statChecks");
+    const statActive = document.getElementById("statActive");
+    const exportBtn = document.getElementById("exportBtn");
+
+    identityInput.value = state.identity || "";
+    selectedDateInput.value = currentDate;
+
+    let identityTimeout;
+    identityInput.addEventListener("input", () => {
+      state.identity = identityInput.value;
+      saveState();
+      identityStatus.textContent = "Guardando...";
+      clearTimeout(identityTimeout);
+      identityTimeout = setTimeout(() => {
+        identityStatus.textContent = "Guardado ✓";
+      }, 400);
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.getAttribute("data-tab");
+        document.getElementById("tab-" + target).classList.add("active");
+        if (target === "historico") {
+          renderHistory();
+        }
+      });
+    });
+
+    function ensureDateLog(date) {
+      if (!state.logs[date]) {
+        state.logs[date] = {};
+      }
+      return state.logs[date];
+    }
+
+    function addHabit() {
+      const name = habitNameInput.value.trim();
+      const evidenceType = habitEvidenceTypeInput.value.trim() || "Evidencia libre";
+      if (!name) {
+        habitNameInput.focus();
+        return;
+      }
+      state.habits.push({
+        id: "h_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        name,
+        evidenceType
+      });
+      saveState();
+      habitNameInput.value = "";
+      habitEvidenceTypeInput.value = "";
+      renderHabits();
+    }
+
+    addHabitBtn.addEventListener("click", addHabit);
+    habitEvidenceTypeInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") addHabit();
+    });
+    habitNameInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") habitEvidenceTypeInput.focus();
+    });
+
+    selectedDateInput.addEventListener("change", (e) => {
+      if (e.target.value) {
+        currentDate = e.target.value;
+        renderHabits();
+      }
+    });
+
+    todayBtn.addEventListener("click", () => {
+      currentDate = getTodayISO();
+      selectedDateInput.value = currentDate;
+      renderHabits();
+    });
+
+    function toggleHabit(habitId, checked) {
+      const dayLog = ensureDateLog(currentDate);
+      if (!dayLog[habitId]) {
+        dayLog[habitId] = { done: false, evidence: "" };
+      }
+      dayLog[habitId].done = checked;
+      saveState();
+      renderHabits();
+    }
+
+    function updateEvidence(habitId, text) {
+      const dayLog = ensureDateLog(currentDate);
+      if (!dayLog[habitId]) {
+        dayLog[habitId] = { done: false, evidence: "" };
+      }
+      dayLog[habitId].evidence = text;
+      saveState();
+    }
+
+    function deleteHabit(habitId) {
+      if (!confirm("¿Seguro que quieres eliminar este hábito de tu lista activa?")) return;
+      state.habits = state.habits.filter((h) => h.id !== habitId);
+      saveState();
+      renderHabits();
+    }
+
+    function escapeHTML(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function renderHabits() {
+      const dayLog = state.logs[currentDate] || {};
+      const total = state.habits.length;
+      let doneCount = 0;
+
+      if (total === 0) {
+        habitsList.innerHTML =
+          '<div class="empty-state">Aún no has añadido hábitos. Crea el primero arriba para empezar tu día.</div>';
+        progressText.textContent = "0 de 0 completados";
+        progressPercent.textContent = "0%";
+        progressBar.style.width = "0%";
+        return;
+      }
+
+      habitsList.innerHTML = "";
+      state.habits.forEach((habit) => {
+        const entry = dayLog[habit.id] || { done: false, evidence: "" };
+        if (entry.done) doneCount++;
+
+        const item = document.createElement("div");
+        item.className = "habit-item" + (entry.done ? " completed" : "");
+        item.innerHTML = `
+          <div class="habit-top">
+            <div class="habit-check-wrap">
+              <input type="checkbox" class="habit-checkbox" ${entry.done ? "checked" : ""} aria-label="Marcar hábito" />
+              <div>
+                <div class="habit-name">${escapeHTML(habit.name)}</div>
+                <div class="habit-evidence-hint">Evidencia: ${escapeHTML(habit.evidenceType)}</div>
+              </div>
+            </div>
+            <button class="btn btn-danger-soft" title="Eliminar hábito">Eliminar</button>
+          </div>
+          <div class="evidence-input-row">
+            <input type="text" class="evidence-field" placeholder="Anota tu evidencia de hoy (${escapeHTML(habit.evidenceType)})..." value="${escapeHTML(entry.evidence || "")}" />
+          </div>
+        `;
+
+        const checkbox = item.querySelector(".habit-checkbox");
+        checkbox.addEventListener("change", (e) => toggleHabit(habit.id, e.target.checked));
+
+        const evField = item.querySelector(".evidence-field");
+        evField.addEventListener("input", (e) => updateEvidence(habit.id, e.target.value));
+
+        const delBtn = item.querySelector(".btn-danger-soft");
+        delBtn.addEventListener("click", () => deleteHabit(habit.id));
+
+        habitsList.appendChild(item);
+      });
+
+      const pct = Math.round((doneCount / total) * 100);
+      progressText.textContent = `${doneCount} de ${total} completados`;
+      progressPercent.textContent = `${pct}%`;
+      progressBar.style.width = `${pct}%`;
+    }
+
+    function formatDateES(isoDate) {
+      const [y, m, d] = isoDate.split("-");
+      const dateObj = new Date(y, m - 1, d);
+      return dateObj.toLocaleDateString("es-ES", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+    }
+
+    function renderHistory() {
+      const allDates = Object.keys(state.logs).sort((a, b) => b.localeCompare(a));
+      const habitMap = {};
+      state.habits.forEach((h) => {
+        habitMap[h.id] = h;
+      });
+
+      let totalDaysWithActivity = 0;
+      let totalCompletedChecks = 0;
+      historyContainer.innerHTML = "";
+
+      allDates.forEach((date) => {
+        const dayLog = state.logs[date];
+        const entries = Object.keys(dayLog).filter(
+          (id) => dayLog[id].done || (dayLog[id].evidence && dayLog[id].evidence.trim() !== "")
+        );
+        if (entries.length === 0) return;
+
+        totalDaysWithActivity++;
+        let completedToday = 0;
+
+        const dayCard = document.createElement("div");
+        dayCard.className = "history-day";
+
+        let listHTML = '<ul class="history-list">';
+        entries.forEach((id) => {
+          const entry = dayLog[id];
+          const habitTitle = habitMap[id] ? habitMap[id].name : "Hábito anterior";
+          if (entry.done) {
+            completedToday++;
+            totalCompletedChecks++;
+          }
+          const icon = entry.done ? "✅" : "📝";
+          listHTML += `
+            <li>
+              <span>${icon} <strong>${escapeHTML(habitTitle)}</strong></span>
+              ${
+                entry.evidence && entry.evidence.trim() !== ""
+                  ? `<span class="history-evidence">Evidencia: ${escapeHTML(entry.evidence)}</span>`
+                  : ""
+              }
+            </li>
+          `;
+        });
+        listHTML += "</ul>";
+
+        const badgeClass = completedToday > 0 ? "badge-success" : "badge-partial";
+        dayCard.innerHTML = `
+          <div class="history-header">
+            <span class="history-date" style="text-transform: capitalize;">${formatDateES(date)}</span>
+            <span class="badge ${badgeClass}">${completedToday} cumplido(s)</span>
+          </div>
+          ${listHTML}
+        `;
+        historyContainer.appendChild(dayCard);
+      });
+
+      statDays.textContent = totalDaysWithActivity;
+      statChecks.textContent = totalCompletedChecks;
+      statActive.textContent = state.habits.length;
+
+      if (totalDaysWithActivity === 0) {
+        historyContainer.innerHTML =
+          '<div class="empty-state">Todavía no hay días registrados en tu histórico. Marca un hábito o escribe una evidencia en la pestaña "Registro diario".</div>';
+      }
+    }
+
+    exportBtn.addEventListener("click", () => {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state, null, 2));
+      const a = document.createElement("a");
+      a.href = dataStr;
+      a.download = "respaldo-habitos-" + getTodayISO() + ".json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    });
+
+    renderHabits();
+  </script>
+</body>
+</html>
