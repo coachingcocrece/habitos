@@ -3,23 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Verificador de Hábitos e Identidad</title>
+  <title>COCRECE · Verificador de Hábitos e Identidad</title>
   <style>
     :root {
       --bg: #f4f6f9;
       --card: #ffffff;
-      --primary: #4f46e5;
-      --primary-hover: #4338ca;
-      --primary-light: #eef2ff;
-      --success: #10b981;
-      --success-light: #d1fae5;
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+      --blue-light: #dbeafe;
+      --green: #10b981;
+      --green-hover: #059669;
+      --green-light: #d1fae5;
+      --orange: #f97316;
+      --orange-hover: #ea580c;
+      --orange-light: #ffedd5;
       --danger: #ef4444;
       --danger-light: #fee2e2;
       --text: #1f2937;
       --muted: #6b7280;
       --border: #e5e7eb;
       --radius: 14px;
-      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.07);
     }
 
     * {
@@ -41,9 +45,27 @@
       margin: 0 auto;
     }
 
+    /* Banner institucional y motivacional */
+    .brand-bar {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--blue), var(--green), var(--orange));
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.15rem;
+      letter-spacing: 0.14em;
+      padding: 6px 22px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
     header {
       text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
     }
 
     header h1 {
@@ -57,6 +79,56 @@
       color: var(--muted);
       font-size: 0.95rem;
       margin-top: 4px;
+    }
+
+    /* Tarjeta de foto y frase motivadora */
+    .hero-card {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      height: 190px;
+      background: #1e293b;
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.62);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px 24px;
+      color: #ffffff;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.2));
+    }
+
+    .hero-quote {
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.4;
+      max-width: 620px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-author {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      opacity: 0.92;
+      background: rgba(249, 115, 22, 0.88);
+      padding: 2px 12px;
+      border-radius: 999px;
     }
 
     .card {
@@ -79,7 +151,7 @@
     }
 
     .identity-box {
-      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      background: linear-gradient(135deg, var(--blue), #4f46e5);
       color: #ffffff;
       border: none;
     }
@@ -88,8 +160,8 @@
       font-size: 0.85rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      opacity: 0.9;
-      font-weight: 600;
+      opacity: 0.92;
+      font-weight: 700;
       display: block;
       margin-bottom: 8px;
     }
@@ -114,7 +186,7 @@
 
     .saved-badge {
       font-size: 0.78rem;
-      opacity: 0.85;
+      opacity: 0.88;
       margin-top: 6px;
       display: block;
       text-align: right;
@@ -135,7 +207,7 @@
 
     .progress-bar-bg {
       width: 100%;
-      height: 10px;
+      height: 11px;
       background: var(--border);
       border-radius: 999px;
       overflow: hidden;
@@ -144,37 +216,65 @@
     .progress-bar-fill {
       height: 100%;
       width: 0%;
-      background: var(--success);
+      background: linear-gradient(90deg, var(--green), var(--blue));
       border-radius: 999px;
       transition: width 0.3s ease;
     }
 
+    /* Pestañas multicolores */
     .tabs {
       display: flex;
-      gap: 8px;
+      gap: 10px;
       margin-bottom: 18px;
-      background: #e5e7eb;
-      padding: 5px;
-      border-radius: 12px;
+      background: #e2e8f0;
+      padding: 6px;
+      border-radius: 14px;
     }
 
     .tab-btn {
       flex: 1;
-      padding: 10px 12px;
-      border: none;
-      background: transparent;
-      border-radius: 9px;
+      padding: 11px 12px;
+      border: 2px solid transparent;
+      border-radius: 10px;
       font-size: 0.95rem;
-      font-weight: 600;
-      color: #4b5563;
+      font-weight: 700;
       cursor: pointer;
       transition: all 0.2s ease;
+      background: rgba(255, 255, 255, 0.65);
+      color: #475569;
     }
 
-    .tab-btn.active {
-      background: var(--card);
-      color: var(--primary);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    /* Pestaña Registro diario: Verde */
+    .tab-btn[data-tab="hoy"] {
+      color: #065f46;
+      background: var(--green-light);
+    }
+    .tab-btn[data-tab="hoy"].active {
+      background: var(--green);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.35);
+    }
+
+    /* Pestaña Histórico: Azul */
+    .tab-btn[data-tab="historico"] {
+      color: #1e40af;
+      background: var(--blue-light);
+    }
+    .tab-btn[data-tab="historico"].active {
+      background: var(--blue);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.35);
+    }
+
+    /* Pestaña Inspiración: Naranja */
+    .tab-btn[data-tab="inspiracion"] {
+      color: #9a3412;
+      background: var(--orange-light);
+    }
+    .tab-btn[data-tab="inspiracion"].active {
+      background: var(--orange);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(249, 115, 22, 0.35);
     }
 
     .tab-panel {
@@ -213,6 +313,9 @@
       .form-grid {
         grid-template-columns: 1fr;
       }
+      .tabs {
+        flex-direction: column;
+      }
     }
 
     .input-group label {
@@ -234,7 +337,7 @@
     }
 
     .input-group input:focus {
-      border-color: var(--primary);
+      border-color: var(--green);
     }
 
     .btn {
@@ -256,14 +359,23 @@
     }
 
     .btn-primary {
-      background: var(--primary);
+      background: var(--green);
       color: #fff;
       width: 100%;
       margin-top: 12px;
     }
 
     .btn-primary:hover {
-      background: var(--primary-hover);
+      background: var(--green-hover);
+    }
+
+    .btn-orange {
+      background: var(--orange);
+      color: #fff;
+    }
+
+    .btn-orange:hover {
+      background: var(--orange-hover);
     }
 
     .btn-outline {
@@ -292,6 +404,7 @@
 
     .habit-item {
       border: 1px solid var(--border);
+      border-left: 5px solid var(--orange);
       border-radius: 12px;
       padding: 14px;
       margin-bottom: 12px;
@@ -300,7 +413,8 @@
     }
 
     .habit-item.completed {
-      border-color: var(--success);
+      border-color: var(--green);
+      border-left: 5px solid var(--green);
       background: #f0fdf4;
     }
 
@@ -322,7 +436,7 @@
       width: 22px;
       height: 22px;
       margin-top: 2px;
-      accent-color: var(--success);
+      accent-color: var(--green);
       cursor: pointer;
       flex-shrink: 0;
     }
@@ -360,7 +474,7 @@
     }
 
     .evidence-input-row input:focus {
-      border-color: var(--primary);
+      border-color: var(--blue);
       background: #fff;
     }
 
@@ -373,6 +487,7 @@
 
     .history-day {
       border: 1px solid var(--border);
+      border-left: 5px solid var(--blue);
       border-radius: 12px;
       padding: 14px 16px;
       margin-bottom: 12px;
@@ -402,13 +517,13 @@
     }
 
     .badge-success {
-      background: var(--success-light);
+      background: var(--green-light);
       color: #065f46;
     }
 
     .badge-partial {
-      background: var(--primary-light);
-      color: var(--primary);
+      background: var(--blue-light);
+      color: var(--blue);
     }
 
     .history-list {
@@ -446,31 +561,67 @@
     }
 
     .stat-card {
-      background: var(--bg);
       border-radius: 10px;
       padding: 12px;
       text-align: center;
     }
 
+    .stat-card.green { background: var(--green-light); color: #065f46; }
+    .stat-card.blue { background: var(--blue-light); color: #1e40af; }
+    .stat-card.orange { background: var(--orange-light); color: #9a3412; }
+
     .stat-val {
-      font-size: 1.35rem;
+      font-size: 1.45rem;
       font-weight: 800;
-      color: var(--primary);
     }
 
     .stat-lbl {
       font-size: 0.76rem;
-      color: var(--muted);
+      font-weight: 600;
       margin-top: 2px;
+    }
+
+    .quote-card {
+      border-left: 5px solid var(--orange);
+      background: #fff7ed;
+      padding: 16px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .quote-card p {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #7c2d12;
+    }
+
+    .quote-card small {
+      display: block;
+      margin-top: 6px;
+      color: #c2410c;
+      font-weight: 600;
     }
   </style>
 </head>
 <body>
   <div class="container">
+    <div class="brand-bar">
+      <span class="brand-badge">COCRECE</span>
+    </div>
+
     <header>
       <h1>Mi Plan de Hábitos e Identidad</h1>
       <p>Define quién quieres ser, actúa cada día y registra tus evidencias.</p>
     </header>
+
+    <!-- Foto y frase motivadora aleatoria al abrir la app -->
+    <section class="hero-card">
+      <img id="heroImage" src="" alt="Inspiración para crear hábitos" />
+      <div class="hero-overlay">
+        <div class="hero-quote" id="heroQuote"></div>
+        <div class="hero-author" id="heroAuthor"></div>
+      </div>
+    </section>
 
     <section class="card identity-box">
       <label for="identityInput">¿Quién quiero llegar a ser?</label>
@@ -484,6 +635,7 @@
     <div class="tabs">
       <button class="tab-btn active" data-tab="hoy">Registro diario</button>
       <button class="tab-btn" data-tab="historico">Histórico</button>
+      <button class="tab-btn" data-tab="inspiracion">Inspiración</button>
     </div>
 
     <div id="tab-hoy" class="tab-panel active">
@@ -533,15 +685,15 @@
         </div>
 
         <div class="stats-row">
-          <div class="stat-card">
+          <div class="stat-card blue">
             <div class="stat-val" id="statDays">0</div>
             <div class="stat-lbl">Días registrados</div>
           </div>
-          <div class="stat-card">
+          <div class="stat-card green">
             <div class="stat-val" id="statChecks">0</div>
             <div class="stat-lbl">Hábitos cumplidos</div>
           </div>
-          <div class="stat-card">
+          <div class="stat-card orange">
             <div class="stat-val" id="statActive">0</div>
             <div class="stat-lbl">Hábitos activos</div>
           </div>
@@ -550,10 +702,52 @@
         <div id="historyContainer"></div>
       </section>
     </div>
+
+    <div id="tab-inspiracion" class="tab-panel">
+      <section class="card">
+        <div class="card-title">Dosis diaria de motivación · COCRECE</div>
+        <div class="quote-card">
+          <p id="tabQuoteText"></p>
+          <small id="tabQuoteAuthor"></small>
+        </div>
+        <button class="btn btn-orange" id="newQuoteBtn" style="width: 100%;">Mostrar otra frase e imagen motivadora</button>
+      </section>
+    </div>
   </div>
 
   <script>
     const STORAGE_KEY = "habitos_identidad_app_v1";
+
+    const MOTIVATION_QUOTES = [
+      { text: "Somos lo que hacemos repetidamente. La excelencia, entonces, no es un acto, sino un hábito.", author: "Aristóteles" },
+      { text: "Cada acción que realizas es un voto por el tipo de persona en la que deseas convertirte.", author: "James Clear" },
+      { text: "Los pequeños pasos constantes superan a los grandes esfuerzos esporádicos.", author: "COCRECE" },
+      { text: "La disciplina es elegir entre lo que quieres ahora y lo que más quieres.", author: "Abraham Lincoln" },
+      { text: "No subas a la cima pensando en la montaña entera; da solo el siguiente paso hoy.", author: "COCRECE" },
+      { text: "Primero formamos nuestros hábitos y luego nuestros hábitos nos forman a nosotros.", author: "John Dryden" },
+      { text: "El secreto de tu futuro está escondido en tu rutina diaria.", author: "Mike Murdock" },
+      { text: "Progresar un 1% cada día te convierte en una persona irreconocible al final del año.", author: "COCRECE" }
+    ];
+
+    const HABIT_IMAGES = [
+      "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=1200&q=80"
+    ];
+
+    function setRandomMotivation() {
+      const q = MOTIVATION_QUOTES[Math.floor(Math.random() * MOTIVATION_QUOTES.length)];
+      const imgUrl = HABIT_IMAGES[Math.floor(Math.random() * HABIT_IMAGES.length)];
+
+      document.getElementById("heroQuote").textContent = `"${q.text}"`;
+      document.getElementById("heroAuthor").textContent = q.author;
+      document.getElementById("heroImage").src = imgUrl;
+
+      document.getElementById("tabQuoteText").textContent = `"${q.text}"`;
+      document.getElementById("tabQuoteAuthor").textContent = `— ${q.author}`;
+    }
 
     function getTodayISO() {
       const now = new Date();
@@ -598,6 +792,9 @@
     const statChecks = document.getElementById("statChecks");
     const statActive = document.getElementById("statActive");
     const exportBtn = document.getElementById("exportBtn");
+    const newQuoteBtn = document.getElementById("newQuoteBtn");
+
+    newQuoteBtn.addEventListener("click", setRandomMotivation);
 
     identityInput.value = state.identity || "";
     selectedDateInput.value = currentDate;
@@ -841,12 +1038,13 @@
       const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state, null, 2));
       const a = document.createElement("a");
       a.href = dataStr;
-      a.download = "respaldo-habitos-" + getTodayISO() + ".json";
+      a.download = "respaldo-habitos-cocrece-" + getTodayISO() + ".json";
       document.body.appendChild(a);
       a.click();
       a.remove();
     });
 
+    setRandomMotivation();
     renderHabits();
   </script>
 </body>
